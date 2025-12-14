@@ -1,0 +1,20 @@
+from src.data_preprocessing import load_and_clean_data
+from src.feature_engineering import engineer_features
+from src.model_training import train_models
+from src.evaluation import evaluate
+
+# Load data
+df = load_and_clean_data('data/train.csv')
+
+# Feature engineering
+X, y = engineer_features(df)
+
+# Train models
+lr, rf, X_test, y_test = train_models(X, y)
+
+# Evaluate
+lr_results = evaluate(lr, X_test, y_test)
+rf_results = evaluate(rf, X_test, y_test)
+
+print("Linear Regression:", lr_results)
+print("Random Forest:", rf_results)

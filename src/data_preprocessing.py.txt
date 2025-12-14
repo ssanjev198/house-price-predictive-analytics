@@ -1,0 +1,17 @@
+import pandas as pd
+
+def load_and_clean_data(path):
+    df = pd.read_csv(path)
+
+    # Drop columns with too many missing values
+    df = df.drop(columns=['Alley', 'PoolQC', 'Fence', 'MiscFeature'], errors='ignore')
+
+    # Fill numerical missing values
+    num_cols = df.select_dtypes(include='number').columns
+    df[num_cols] = df[num_cols].fillna(df[num_cols].median())
+
+    # Fill categorical missing values
+    cat_cols = df.select_dtypes(include='object').columns
+    df[cat_cols] = df[cat_cols].fillna('None')
+
+    return df

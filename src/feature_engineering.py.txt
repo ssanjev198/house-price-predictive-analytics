@@ -1,0 +1,13 @@
+import pandas as pd
+
+def engineer_features(df):
+    # Select important predictors
+    features = [
+        'OverallQual', 'GrLivArea', 'TotalBsmtSF',
+        'BedroomAbvGr', 'FullBath', 'GarageCars'
+    ]
+
+    X = df[features]
+    y = df['SalePrice']
+
+    return X, y
